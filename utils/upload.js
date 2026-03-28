@@ -20,7 +20,14 @@ let filterImage = function (req, file, cb) {
     }
 }
 let filterExcel = function (req, file, cb) {
-    if (file.mimetype.includes('spreadsheetml')) {
+    let acceptedMimeTypes = [
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.ms-excel',
+        'text/csv',
+        'application/csv',
+        'text/plain'
+    ]
+    if (acceptedMimeTypes.includes(file.mimetype)) {
         cb(null, true)
     } else {
         cb(new Error("file dinh dang khong dung"))
